@@ -1,29 +1,30 @@
-# Naskah suara, reel perkenalan (45 detik)
+# Naskah suara, reel perkenalan (49 detik)
 
-Rekam satu baris satu kali, lalu tempel di detiknya. Kecilkan suara video ke sekitar 30% saat suara orang masuk.
+Tulisan sengaja mengikuti bunyi ("ha-pe", "we-a") supaya pembuat suara tidak salah baca. Baris kosong berarti ganti adegan.
 
-| Detik | Dibaca |
-| --- | --- |
-| 0 | Warung Madura itu buka dua puluh empat jam. |
-| 3 | Harga ratusan barang, dihafal semua. |
-| 6 | Kasbonnya? Dicatat di buku ini. |
-| 8 | Yang sekarang entah di mana. |
-| 10 | Untungnya berapa? Ya, kira-kira ada. |
-| 13 | Kenalin, Kaswar. Kasir warung, cukup dari HP. |
-| 17 | Ketuk barangnya, langsung kehitung. |
-| 21 | Kembaliannya juga sudah dihitung. |
-| 24 | Kasbon tinggal ditagih lewat WA. |
-| 28 | Stok mau habis, ketahuan duluan. |
-| 31 | Pulsa dan token ikut kecatat. |
-| 34 | Labanya kelihatan jelas. |
-| 37 | Warungnya tetap dua puluh empat jam, kasirnya bisa santai. |
-| 41 | Kaswar. Coba gratis di kaswar titik my titik id. |
+    Warung Madura itu... buka dua puluh empat jam!
+    Harga ratusan barang? Dihafal semua.
+    Kasbonnya, dicatat di buku ini.
+    Yang sekarang... entah di mana.
+    Untungnya berapa? Ya... kira-kira, ada.
+    Kenalin, Kaswar!
+    Kasir warung, cukup dari ha-pe.
+    Ketuk barangnya, langsung kehitung.
+    Kembaliannya? Sudah dihitung!
+    Kasbon? Tinggal ditagih, lewat we-a.
+    Stok mau habis? Ketahuan duluan!
+    Pulsa dan token, ikut kecatat.
+    Labanya? Kelihatan jelas!
+    Warungnya tetap dua puluh empat jam, kasirnya bisa santai.
+    Kaswar. Coba gratis, di kaswar titik mai titik ai-di.
 
 ## Membuat ulang videonya
 
-`video.js` berisi adegannya, `rakit.cjs` merender gambarnya, `suara.py` membuat musik dan efeknya.
+`video.js` berisi adegannya, `rakit.cjs` merender gambarnya, `suara.py` membuat musik dan efek lalu mencampurnya dengan suara orang.
 Folder `BAHAN` harus berisi foto layar aplikasi (`layar/`) serta `three` dan `@fontsource/caveat` di `node_modules`.
 
     BAHAN=... OUT=... node rakit.cjs video senyap.mp4
-    python3 suara.py $OUT/bunyi.json suara.wav
-    ffmpeg -i senyap.mp4 -i suara.wav -af "volume=-2dB,alimiter=limit=0.75:level=false" -c:v copy -c:a aac -b:a 192k kaswar-perkenalan.mp4
+    python3 suara.py $OUT/bunyi.json suara.wav --vo suara-orang.wav
+    ffmpeg -i senyap.mp4 -i suara.wav -af "volume=3dB,alimiter=limit=0.78:attack=3:release=60:level=false" -c:v copy -c:a aac -b:a 192k kaswar-reel.mp4
+
+Kalau rekaman suaranya diganti, sesuaikan potongannya di `BARIS` (`suara.py`) dan waktu tulisannya di `cap` (`video.js`).
