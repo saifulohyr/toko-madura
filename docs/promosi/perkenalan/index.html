@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><title>Kaswar, video perkenalan</title>
+<style>
+@font-face{font-family:HG;src:url(/huruf/hg.woff2);font-weight:300 800}@font-face{font-family:Tulis;src:url(/huruf/tulis.woff2);font-weight:700}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:HG;background:#140607}
+.bg,canvas,#grain,#teks,#akhir{position:absolute;inset:0;width:1080px;height:1920px}
+.bg i{position:absolute;border-radius:50%;filter:blur(110px)}
+#grain{opacity:.07;mix-blend-mode:overlay}
+.cap{position:absolute;left:0;right:0;top:300px;text-align:center;font-weight:650;font-size:96px;line-height:1.24;letter-spacing:-.035em}
+.cap>div{display:flex;justify-content:center;align-items:center;gap:.24em;white-space:nowrap}
+.cap span{display:inline-block}
+.sor{position:relative;padding:0 .2em .03em;line-height:1.16;margin:.04em 0;overflow:visible;text-align:left}
+.sor::before,.sor::after{content:"";position:absolute;top:-9px;bottom:-9px;width:6px;background:var(--g)}.sor::before{left:0}.sor::after{right:0}
+.sor u{display:inline-block;width:6px;height:.86em;background:currentColor;vertical-align:-.1em;margin-left:5px}
+#akhir{color:#fff;text-align:center;font-weight:600}#akhir>*{position:absolute;left:0;right:0;margin:auto}
+</style><body><div id=latar></div><div id=wadah></div><canvas id=grain width=540 height=960></canvas><div id=teks></div>
+<div id=akhir><img src=/merek/logo-putih.svg style="top:330px;width:640px"><div id=a1 style="top:545px;font-size:62px;letter-spacing:-.025em">Kasir warung di HP kamu</div>
+<div id=a2 style="top:690px;width:760px;height:136px;border-radius:44px;background:#1b0d0c;font-size:58px;line-height:130px;letter-spacing:-.02em;box-shadow:0 30px 60px -24px #5a0a0aaa"></div>
+<div id=a3 style="top:868px;font-size:44px;font-weight:600">Coba gratis sekarang</div><div id=a4 style="top:934px;font-size:34px;font-weight:600">Gratis 30 hari, lalu Rp105.000 sekali bayar seumur hidup</div></div>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js"}}</script><script type=module src=/video.js></script>
